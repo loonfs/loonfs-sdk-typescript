@@ -14,8 +14,8 @@ export interface CreateNamespaceRequest {
     namespace_id?: LoonFS.NamespaceId;
     /**
      * The namespace's retention window, in milliseconds, which must be at least the grace window
-     * (86400000, which is 24 hours). The reference server's maintenance sweep uses this window
-     * for the namespace. Without this field, the namespace's window is the server's default
+     * (86400000, which is 24 hours). An advance of the floor under the namespace's window, such
+     * as the reference server's maintenance round sends, uses this window. Without this field, the namespace's window is the server's default
      * window, if the server has one, which the capability document reports as
      * `namespace.default_retention_window_ms`. A `retention_window` maintenance job can change
      * or clear the window later.

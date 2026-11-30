@@ -30,18 +30,18 @@ export class CommitsClient {
      *
      * @throws {@link LoonFS.BadRequestError}
      * @throws {@link LoonFS.UnauthorizedError}
+     * @throws {@link LoonFS.ForbiddenError}
      * @throws {@link LoonFS.NotFoundError}
      * @throws {@link LoonFS.ConflictError}
      * @throws {@link LoonFS.GoneError}
      * @throws {@link LoonFS.ContentTooLargeError}
-     * @throws {@link LoonFS.NotImplementedError}
      * @throws {@link LoonFS.ServiceUnavailableError}
      * @throws {@link errors.LoonFSError}
      * @throws {@link errors.LoonFSTimeoutError}
      *
      * @example
      *     await client.commits.create({
-     *         namespace_id: "namespace_id",
+     *         namespace_id: "demo",
      *         commit_id: "cmt_7kn71d9dq885x91hejz3gvf9p0",
      *         operations: [{
      *                 kind: "append_file",
@@ -107,6 +107,11 @@ export class CommitsClient {
                         _response.error.body as LoonFS.ErrorResponse,
                         _response.rawResponse,
                     );
+                case 403:
+                    throw new LoonFS.ForbiddenError(
+                        _response.error.body as LoonFS.ErrorResponse,
+                        _response.rawResponse,
+                    );
                 case 404:
                     throw new LoonFS.NotFoundError(_response.error.body as LoonFS.ErrorResponse, _response.rawResponse);
                 case 409:
@@ -115,11 +120,6 @@ export class CommitsClient {
                     throw new LoonFS.GoneError(_response.error.body as LoonFS.ErrorResponse, _response.rawResponse);
                 case 413:
                     throw new LoonFS.ContentTooLargeError(
-                        _response.error.body as LoonFS.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                case 501:
-                    throw new LoonFS.NotImplementedError(
                         _response.error.body as LoonFS.ErrorResponse,
                         _response.rawResponse,
                     );

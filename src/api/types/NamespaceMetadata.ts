@@ -31,8 +31,8 @@ export interface NamespaceMetadata {
     retention_floor_seq: LoonFS.CommitSeq;
     /**
      * The namespace's retention window, in milliseconds. Only a namespace with a window has this
-     * field. The reference server's maintenance sweep doesn't advance the floor of a namespace
-     * without a window.
+     * field. An advance under the namespace's window, such as the reference server's
+     * maintenance round sends, doesn't move the floor of a namespace without a window.
      */
     retention_window_ms?: number | undefined;
 }

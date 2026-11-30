@@ -13,7 +13,12 @@ export interface RunPoolMaintenanceJobResponseGc {
      * before the collection's deletes.
      */
     listed_bytes: number;
-    /** The earliest future upload cleanup time. */
+    /**
+     * The earliest time after the collection's clock reading at which a later collection can
+     * reclaim something that this collection kept: an unreferenced object's provider timestamp
+     * plus the grace window, or the end of an upload session's window. Absent when nothing that
+     * the collection kept has such a time.
+     */
     next_reclamation_at_ms?: number | undefined;
     /** The pool that the collection ran against. */
     pool_id: LoonFS.PoolId;

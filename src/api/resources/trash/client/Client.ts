@@ -29,6 +29,7 @@ export class TrashClient {
      *
      * @throws {@link LoonFS.BadRequestError}
      * @throws {@link LoonFS.UnauthorizedError}
+     * @throws {@link LoonFS.ForbiddenError}
      * @throws {@link LoonFS.NotFoundError}
      * @throws {@link LoonFS.GoneError}
      * @throws {@link LoonFS.ServiceUnavailableError}
@@ -37,7 +38,7 @@ export class TrashClient {
      *
      * @example
      *     await client.trash.list({
-     *         namespace_id: "namespace_id"
+     *         namespace_id: "demo"
      *     })
      */
     public async list(
@@ -46,18 +47,11 @@ export class TrashClient {
     ): Promise<core.Page<LoonFS.TrashEntry, LoonFS.ListTrashResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (request: LoonFS.ListTrashRequest): Promise<core.WithRawResponse<LoonFS.ListTrashResponse>> => {
-                const {
-                    namespace_id: namespaceId,
-                    limit,
-                    cursor,
-                    consistency,
-                    max_staleness_ms: maxStalenessMs,
-                } = request;
+                const { namespace_id: namespaceId, limit, cursor, consistency } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     cursor,
                     consistency: consistency != null ? consistency : undefined,
-                    max_staleness_ms: maxStalenessMs,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -101,6 +95,11 @@ export class TrashClient {
                             );
                         case 401:
                             throw new LoonFS.UnauthorizedError(
+                                _response.error.body as LoonFS.ErrorResponse,
+                                _response.rawResponse,
+                            );
+                        case 403:
+                            throw new LoonFS.ForbiddenError(
                                 _response.error.body as LoonFS.ErrorResponse,
                                 _response.rawResponse,
                             );

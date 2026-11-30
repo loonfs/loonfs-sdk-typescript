@@ -5,27 +5,22 @@ import type * as LoonFS from "../../../../index.js";
 /**
  * @example
  *     {
- *         namespace_id: "namespace_id",
+ *         namespace_id: "demo",
  *         inode_id: "ino_000000r0000013kje0d47gc8kw"
  *     }
  */
 export interface CreateDownloadByInodeRequest {
     /** The namespace ID. */
-    namespace_id: string;
+    namespace_id: LoonFS.NamespaceId;
     /** The file's inode ID. */
-    inode_id: string;
+    inode_id: LoonFS.InodeId;
     /**
-     * How recently the read confirms the namespace head. `eventual` (the default, unless the
-     * server's `consistency` setting is `strong`) reads at the head that the server confirmed last
-     * while that confirmation is younger than the maximum staleness, and `strong` confirms the
-     * head before the read. It can't be combined with `snapshot_id`.
+     * How recently the read confirms the namespace head. `eventual` (the default) reads at the
+     * head that the server confirmed last while that confirmation is younger than the server's
+     * `max_staleness_ms`, and `strong` confirms the head before the read. It can't be combined
+     * with `snapshot_id`.
      */
-    consistency?: LoonFS.ReadConsistency;
-    /**
-     * With `consistency` set to `eventual`, how old the server's last confirmation of the head can
-     * be, in milliseconds. The default is the server's `max_staleness_ms`.
-     */
-    max_staleness_ms?: number;
+    consistency?: LoonFS.Consistency;
     /**
      * A snapshot to read the file from. The download reads the revision that the snapshot
      * captured.

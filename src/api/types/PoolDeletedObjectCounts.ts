@@ -10,11 +10,6 @@ export interface PoolDeletedObjectCounts {
      * and they were older than the grace window.
      */
     content_objects: number;
-    /**
-     * The temporary objects that the collection deleted because they were older than the grace
-     * window.
-     */
-    temporary_objects: number;
     /** The upload sessions whose records the collection deleted after their grace windows passed. */
     upload_sessions: number;
 }

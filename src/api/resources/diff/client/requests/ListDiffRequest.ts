@@ -5,13 +5,13 @@ import type * as LoonFS from "../../../../index.js";
 /**
  * @example
  *     {
- *         namespace_id: "namespace_id",
+ *         namespace_id: "demo",
  *         from_seq: 1000000
  *     }
  */
 export interface ListDiffRequest {
     /** The namespace ID. */
-    namespace_id: string;
+    namespace_id: LoonFS.NamespaceId;
     /**
      * The sequence that the diff starts after. Each entry compares an inode's state at this
      * sequence with its state at `to_seq`. It can't be below the namespace's retention floor.
@@ -39,15 +39,9 @@ export interface ListDiffRequest {
     /** The maximum number of commits that the page reads. */
     limit?: number;
     /**
-     * How recently the read confirms the namespace head. `eventual` (the default, unless the
-     * server's `consistency` setting is `strong`) reads at the head that the server confirmed last
-     * while that confirmation is younger than the maximum staleness, and `strong` confirms the
-     * head before the read.
+     * How recently the read confirms the namespace head. `eventual` (the default) reads at the
+     * head that the server confirmed last while that confirmation is younger than the server's
+     * `max_staleness_ms`, and `strong` confirms the head before the read.
      */
-    consistency?: LoonFS.ReadConsistency;
-    /**
-     * With `consistency=eventual`, how old the server's last confirmation of the head can be, in
-     * milliseconds. The default is the server's `max_staleness_ms`.
-     */
-    max_staleness_ms?: number;
+    consistency?: LoonFS.Consistency;
 }

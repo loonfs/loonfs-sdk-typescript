@@ -5,16 +5,16 @@ import type * as LoonFS from "../../../../index.js";
 /**
  * @example
  *     {
- *         namespace_id: "namespace_id",
+ *         namespace_id: "demo",
  *         inode_id: "ino_000000r0000013kje0d47gc8kw",
  *         snapshot_id: "snp_0000000000000tfy68ekkbj6bx"
  *     }
  */
 export interface GetInodeRequest {
     /** The namespace ID. */
-    namespace_id: string;
+    namespace_id: LoonFS.NamespaceId;
     /** The inode ID. */
-    inode_id: string;
+    inode_id: LoonFS.InodeId;
     /**
      * Whether the response includes the inode's attribute map and attribute revision. The default
      * is `false`, as on every route that takes this parameter.
@@ -23,15 +23,10 @@ export interface GetInodeRequest {
     /** The snapshot whose captured path state to read. */
     snapshot_id?: LoonFS.SnapshotId;
     /**
-     * How recently the read confirms the namespace head. `eventual` (the default, unless the
-     * server's `consistency` setting is `strong`) reads at the head that the server confirmed last
-     * while that confirmation is younger than the maximum staleness, and `strong` confirms the
-     * head before the read. It can't be combined with `snapshot_id`.
+     * How recently the read confirms the namespace head. `eventual` (the default) reads at the
+     * head that the server confirmed last while that confirmation is younger than the server's
+     * `max_staleness_ms`, and `strong` confirms the head before the read. It can't be combined
+     * with `snapshot_id`.
      */
-    consistency?: LoonFS.ReadConsistency;
-    /**
-     * With `consistency=eventual`, how old the server's last confirmation of the head can be, in
-     * milliseconds. The default is the server's `max_staleness_ms`.
-     */
-    max_staleness_ms?: number;
+    consistency?: LoonFS.Consistency;
 }

@@ -9,6 +9,7 @@ import type * as LoonFS from "../index.js";
  */
 export type RunMaintenanceJobResponse =
     | LoonFS.RunMaintenanceJobResponse.Gc
+    | LoonFS.RunMaintenanceJobResponse.Install
     | LoonFS.RunMaintenanceJobResponse.Metadata
     | LoonFS.RunMaintenanceJobResponse.Retention
     | LoonFS.RunMaintenanceJobResponse.RetentionWindow;
@@ -16,6 +17,10 @@ export type RunMaintenanceJobResponse =
 export namespace RunMaintenanceJobResponse {
     export interface Gc extends LoonFS.RunMaintenanceJobResponseGc {
         kind: "gc";
+    }
+
+    export interface Install extends LoonFS.RunMaintenanceJobResponseInstall {
+        kind: "install";
     }
 
     export interface Metadata extends LoonFS.RunMaintenanceJobResponseMetadata {

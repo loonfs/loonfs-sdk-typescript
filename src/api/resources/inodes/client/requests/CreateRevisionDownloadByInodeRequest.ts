@@ -5,30 +5,25 @@ import type * as LoonFS from "../../../../index.js";
 /**
  * @example
  *     {
- *         namespace_id: "namespace_id",
+ *         namespace_id: "demo",
  *         inode_id: "ino_000000r0000013kje0d47gc8kw",
  *         revision_no: 1000000
  *     }
  */
 export interface CreateRevisionDownloadByInodeRequest {
     /** The namespace ID. */
-    namespace_id: string;
+    namespace_id: LoonFS.NamespaceId;
     /** The file's inode ID. */
-    inode_id: string;
+    inode_id: LoonFS.InodeId;
     /** The revision number. */
     revision_no: LoonFS.RevisionNo;
     /**
      * How recently the read confirms the namespace head that it finds the revision in. `eventual`
-     * (the default, unless the server's `consistency` setting is `strong`) reads at the head that
-     * the server confirmed last while that confirmation is younger than the maximum staleness,
-     * and `strong` confirms the head before the read. It can't be combined with `snapshot_id`.
+     * (the default) reads at the head that the server confirmed last while that confirmation is
+     * younger than the server's `max_staleness_ms`, and `strong` confirms the head before the
+     * read. It can't be combined with `snapshot_id`.
      */
-    consistency?: LoonFS.ReadConsistency;
-    /**
-     * With `consistency` set to `eventual`, how old the server's last confirmation of the head can
-     * be, in milliseconds. The default is the server's `max_staleness_ms`.
-     */
-    max_staleness_ms?: number;
+    consistency?: LoonFS.Consistency;
     /**
      * A snapshot to find the revision in instead of the live head. The snapshot keeps the
      * revision readable after the namespace's retention floor passes it, and a revision committed

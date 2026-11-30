@@ -5,14 +5,14 @@ import type * as LoonFS from "../../../../index.js";
 /**
  * @example
  *     {
- *         namespace_id: "namespace_id",
+ *         namespace_id: "demo",
  *         after_seq: 1000000,
  *         snapshot_id: "snp_0000000000000tfy68ekkbj6bx"
  *     }
  */
 export interface ListChangesRequest {
     /** The namespace ID. */
-    namespace_id: string;
+    namespace_id: LoonFS.NamespaceId;
     /**
      * The sequence after which to return committed changes. With `event_index`, the commit at
      * this sequence that the page resumes.
@@ -34,15 +34,10 @@ export interface ListChangesRequest {
     /** A snapshot to read the feed from. The feed ends at the sequence that the snapshot captured. */
     snapshot_id?: LoonFS.SnapshotId;
     /**
-     * How recently the read confirms the namespace head. `eventual` (the default, unless the
-     * server's `consistency` setting is `strong`) reads at the head that the server confirmed last
-     * while that confirmation is younger than the maximum staleness, and `strong` confirms the
-     * head before the read. It can't be combined with `snapshot_id`.
+     * How recently the read confirms the namespace head. `eventual` (the default) reads at the
+     * head that the server confirmed last while that confirmation is younger than the server's
+     * `max_staleness_ms`, and `strong` confirms the head before the read. It can't be combined
+     * with `snapshot_id`.
      */
-    consistency?: LoonFS.ReadConsistency;
-    /**
-     * With `consistency=eventual`, how old the server's last confirmation of the head can be, in
-     * milliseconds. The default is the server's `max_staleness_ms`.
-     */
-    max_staleness_ms?: number;
+    consistency?: LoonFS.Consistency;
 }

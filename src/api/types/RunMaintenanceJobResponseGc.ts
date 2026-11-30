@@ -17,7 +17,13 @@ export interface RunMaintenanceJobResponseGc {
     listed_bytes: number;
     /** The namespace that the collection ran against. */
     namespace_id: LoonFS.NamespaceId;
-    /** The earliest future retirement deadline or snapshot deletion time. */
+    /**
+     * The earliest time after the collection's clock reading at which a later collection can
+     * reclaim something that this collection kept: an unreferenced object's provider timestamp
+     * plus the grace window, a user snapshot's cleanup time, the tombstone time of an
+     * initializing namespace, or the retirement deadline. Absent when nothing that the
+     * collection kept has such a time.
+     */
     next_reclamation_at_ms?: number | undefined;
     /** The candidates that the collection kept at deletion time, counted by reason. */
     retained: LoonFS.RetainedCandidates;

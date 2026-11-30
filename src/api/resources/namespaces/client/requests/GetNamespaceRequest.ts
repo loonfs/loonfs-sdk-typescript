@@ -5,22 +5,16 @@ import type * as LoonFS from "../../../../index.js";
 /**
  * @example
  *     {
- *         namespace_id: "namespace_id"
+ *         namespace_id: "demo"
  *     }
  */
 export interface GetNamespaceRequest {
     /** The namespace ID. */
-    namespace_id: string;
+    namespace_id: LoonFS.NamespaceId;
     /**
-     * How recently the read confirms the namespace head. `eventual` (the default, unless the
-     * server's `consistency` setting is `strong`) reads at the head that the server confirmed last
-     * while that confirmation is younger than the maximum staleness, and `strong` confirms the
-     * head before the read.
+     * How recently the read confirms the namespace head. `eventual` (the default) reads at the
+     * head that the server confirmed last while that confirmation is younger than the server's
+     * `max_staleness_ms`, and `strong` confirms the head before the read.
      */
-    consistency?: LoonFS.ReadConsistency;
-    /**
-     * With `consistency=eventual`, how old the server's last confirmation of the head can be, in
-     * milliseconds. The default is the server's `max_staleness_ms`.
-     */
-    max_staleness_ms?: number;
+    consistency?: LoonFS.Consistency;
 }

@@ -26,7 +26,7 @@ export class JobsClient {
     }
 
     /**
-     * Runs one maintenance job for the pool. The body's `kind` selects the job, which is `gc`. The response includes the same `kind` and the job's result. A `gc` job lists the pool's upload sessions and member entries, reads the roots of every member of the pool, and then sweeps the pool's content objects, upload records, and temporary objects to the end. Each listing starts at the beginning, and the job doesn't keep a position to continue from.
+     * Runs one maintenance job for the pool. The body's `kind` selects the job, which is `gc`. The response includes the same `kind` and the job's result. A `gc` job lists the pool's upload sessions and member entries, reads the roots of every member of the pool, and then sweeps the pool's content objects and upload records to the end. Each listing starts at the beginning, and the job doesn't keep a position to continue from.
      *
      * @param {LoonFS.maintenance.pools.CreateJobsRequest} request
      * @param {JobsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -41,7 +41,7 @@ export class JobsClient {
      *
      * @example
      *     await client.maintenance.pools.jobs.create({
-     *         pool_id: "pool_id",
+     *         pool_id: "pool_3s0drmj8em84yb4mnetqkz2j0x",
      *         body: {
      *             kind: "gc"
      *         }
