@@ -47,18 +47,11 @@ export class TrashClient {
     ): Promise<core.Page<LoonFS.TrashEntry, LoonFS.ListTrashResponse>> {
         const list = core.HttpResponsePromise.interceptFunction(
             async (request: LoonFS.ListTrashRequest): Promise<core.WithRawResponse<LoonFS.ListTrashResponse>> => {
-                const {
-                    namespace_id: namespaceId,
-                    limit,
-                    cursor,
-                    consistency,
-                    max_staleness_ms: maxStalenessMs,
-                } = request;
+                const { namespace_id: namespaceId, limit, cursor, consistency } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     cursor,
                     consistency: consistency != null ? consistency : undefined,
-                    max_staleness_ms: maxStalenessMs,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(

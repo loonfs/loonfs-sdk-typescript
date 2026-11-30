@@ -3,7 +3,7 @@
 import type * as LoonFS from "../index.js";
 
 /**
- * The floors allow the next merge.
+ * The fork can merge again.
  */
 export interface NextMergeRangeOutcomeOpen {
     /**
@@ -12,8 +12,8 @@ export interface NextMergeRangeOutcomeOpen {
      */
     fork_point_seq: LoonFS.CommitSeq;
     /**
-     * The fork's newest merge into the namespace, which the next merge continues. It's
-     * absent before the fork's first merge. In a rebase's new fork, it's the fork's newest
+     * The fork's newest range in the namespace's merge index, which the next merge
+     * continues. It's absent before the fork's first merge. In a rebase's new fork, it's the fork's newest
      * replay commit, never a merge that the new fork inherited.
      */
     merge?: LoonFS.Merge | undefined;

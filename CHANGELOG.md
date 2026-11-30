@@ -1,6 +1,6 @@
 # Unreleased
 
-Regenerated from LoonFS d884e8165. The API version stays 0.6.0.
+Regenerated from LoonFS 0f37b8cd3. The API version stays 0.6.0.
 
 Breaking changes:
 
@@ -9,6 +9,16 @@ Breaking changes:
   `StoreProbeRequest`, `StoreProbeResponse`, and `DiffResponse`, which are
   removed. `maintenance.store.probe` and `diff.list` return the new types. The
   JSON is unchanged.
+- Live reads no longer take `max_staleness_ms`. The read methods that take
+  `consistency` drop it, and so do the three download requests
+  (`create_download`, `create_download_by_inode`, and
+  `create_revision_download_by_inode`). An `eventual` read uses the server's
+  maximum staleness.
+- The consistency type is `Consistency`. It replaces `ReadConsistency`, which
+  is removed. The values `eventual` and `strong` are unchanged.
+- `RetainedCandidates.fences` replaces
+  `RetainedCandidates.fences_and_floor_objects`, which is removed, and
+  `PoolDeletedObjectCounts.temporary_objects` is removed.
 
 Other changes:
 
@@ -22,7 +32,7 @@ Other changes:
   `snapshot_id`. The listing then reads the snapshot's state and starts at the
   revision that the snapshot captured. A request can't combine it with
   `consistency`.
-- The three `NextMergeRangeResponse` outcomes include the required
+- The `NextMergeRangeResponse` outcomes include the required
   `namespace_id` and `source_namespace_id`.
 - `ReplayForkResponse.commit` is required and contains the replay commit. A
   retry with the same commit ID returns the same commit.
@@ -37,6 +47,38 @@ Other changes:
 - More routes declare their 403, 409, 410, and 501 responses, and the client
   throws the matching typed error for them, such as `LoonFS.ForbiddenError`
   for 403.
+- `NextMergeRangeResponse` has the new outcome `covered`
+  (`NextMergeRangeOutcomeCovered`), for a fork whose work a rebase's new fork
+  already merged into the namespace. A merge or a rebase of that fork returns
+  `invalid_request`.
+- `create_commit`, `merge_fork`, `fork_namespace_for_rebase`, `replay_fork`,
+  and `get_next_merge_range` no longer declare a 501 response, and
+  `enable_grep_index` and `disable_grep_index` no longer declare a 409
+  response.
+- `maintenance.due.retrieve` (`get_due_maintenance`,
+  `GET /v0/maintenance/namespaces/{namespace_id}/due`) returns a
+  `DueMaintenanceResponse`, which reports the maintenance that the namespace's
+  writer has due: a fold of the WAL tail, a metadata compaction unit, an
+  advance of the retention floor, and, on a server whose configuration
+  includes the grep index, index work. A fold or a retention advance that
+  isn't due yet reports when it becomes due.
+- `maintenance.writerSession.release` (`release_writer_session`,
+  `POST /v0/maintenance/namespaces/{namespace_id}/release`) closes the
+  server's writer session of the namespace, for a planned move of the
+  namespace to another server. It returns a `ReleaseWriterSessionResponse`
+  whose `outcome` is `released` or `not_writer`.
+- `maintenance.jobs.create` accepts an `install` job
+  (`RunMaintenanceJobRequestInstall`), which installs a build result
+  (`InstallBuild`) that another process built. The response
+  (`RunMaintenanceJobResponseInstall`) reports whether the job installed the
+  result or refused it, with the reason as an `InstallRefusal`.
+- A `retention` job accepts `window`, which advances the floor under the
+  namespace's own retention window. A request can't combine it with `to_seq`
+  or `cutoff_at_ms`.
+- The `metadata` and `retention` job responses include the optional
+  `next_due_at_ms`, and `NamespaceDiagnostics` includes the optional
+  `wal_tail_oldest_commit_at_ms`.
+- `ErrorCause` includes `lost_race`.
 
 # SDK 0.6.0
 

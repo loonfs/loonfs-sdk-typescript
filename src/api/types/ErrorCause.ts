@@ -9,6 +9,7 @@
 export const ErrorCause = {
     ManifestMissing: "manifest_missing",
     PublicationBudget: "publication_budget",
+    LostRace: "lost_race",
     Deadline: "deadline",
     Unconfirmed: "unconfirmed",
 } as const;

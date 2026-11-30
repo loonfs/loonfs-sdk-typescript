@@ -64,13 +64,11 @@ export class InodesClient {
             include_attributes: includeAttributes,
             snapshot_id: snapshotId,
             consistency,
-            max_staleness_ms: maxStalenessMs,
         } = request;
         const _queryParams: Record<string, unknown> = {
             include_attributes: includeAttributes,
             snapshot_id: snapshotId,
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -186,7 +184,6 @@ export class InodesClient {
                     recursive,
                     snapshot_id: snapshotId,
                     consistency,
-                    max_staleness_ms: maxStalenessMs,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
@@ -195,7 +192,6 @@ export class InodesClient {
                     recursive,
                     snapshot_id: snapshotId,
                     consistency: consistency != null ? consistency : undefined,
-                    max_staleness_ms: maxStalenessMs,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -331,13 +327,11 @@ export class InodesClient {
             inode_id: inodeId,
             snapshot_id: snapshotId,
             consistency,
-            max_staleness_ms: maxStalenessMs,
             Range: range,
         } = request;
         const _queryParams: Record<string, unknown> = {
             snapshot_id: snapshotId,
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -586,14 +580,12 @@ export class InodesClient {
                     cursor,
                     snapshot_id: snapshotId,
                     consistency,
-                    max_staleness_ms: maxStalenessMs,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     cursor,
                     snapshot_id: snapshotId,
                     consistency: consistency != null ? consistency : undefined,
-                    max_staleness_ms: maxStalenessMs,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -730,13 +722,11 @@ export class InodesClient {
             revision_no: revisionNo,
             snapshot_id: snapshotId,
             consistency,
-            max_staleness_ms: maxStalenessMs,
             Range: range,
         } = request;
         const _queryParams: Record<string, unknown> = {
             snapshot_id: snapshotId,
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(

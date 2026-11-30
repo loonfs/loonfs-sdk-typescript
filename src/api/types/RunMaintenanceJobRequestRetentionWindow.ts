@@ -7,7 +7,8 @@ export interface RunMaintenanceJobRequestRetentionWindow {
     /**
      * The namespace's new retention window, in milliseconds, which must be at least the grace
      * window (86400000, which is 24 hours). Without it, the job clears the namespace's window,
-     * and the reference server's maintenance sweep no longer advances the namespace's floor.
+     * and no advance under the namespace's window, such as the reference server's maintenance
+     * round sends, moves the namespace's floor.
      */
     retention_window_ms?: number | undefined;
 }

@@ -43,14 +43,9 @@ export interface GrepRequest {
     cursor?: string;
     /**
      * How recently a first page confirms the namespace head that it reads. `eventual` (the
-     * default, unless the server's `consistency` setting is `strong`) reads at the head that the
-     * server confirmed last while that confirmation is younger than the maximum staleness, and
-     * `strong` confirms the head before the read. A later page reads at the first page's head.
+     * default) reads at the head that the server confirmed last while that confirmation is younger
+     * than the server's `max_staleness_ms`, and `strong` confirms the head before the read. A
+     * later page reads at the first page's head.
      */
-    consistency?: LoonFS.ReadConsistency;
-    /**
-     * With `consistency=eventual`, how old the server's last confirmation of the head can be, in
-     * milliseconds. The default is the server's `max_staleness_ms`.
-     */
-    max_staleness_ms?: number;
+    consistency?: LoonFS.Consistency;
 }

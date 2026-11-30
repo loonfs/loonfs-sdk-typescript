@@ -243,7 +243,7 @@ export class UploadsClient {
     }
 
     /**
-     * Aborts an open upload session and deletes the object that the session was writing. Repeating the request succeeds, but a completed session can't be aborted.
+     * Aborts an open upload session and deletes the object that the session was writing. Repeating the request succeeds, but a completed session can't be aborted. An abort still runs after the namespace is deleted, and returns `namespace_deleted` once the namespace is retired.
      *
      * @param {LoonFS.AbortUploadRequest} request
      * @param {UploadsClient.RequestOptions} requestOptions - Request-specific configuration.

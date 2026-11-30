@@ -258,10 +258,9 @@ export class NamespacesClient {
         request: LoonFS.GetNamespaceRequest,
         requestOptions?: NamespacesClient.RequestOptions,
     ): Promise<core.WithRawResponse<LoonFS.NamespaceMetadata>> {
-        const { namespace_id: namespaceId, consistency, max_staleness_ms: maxStalenessMs } = request;
+        const { namespace_id: namespaceId, consistency } = request;
         const _queryParams: Record<string, unknown> = {
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -564,7 +563,6 @@ export class NamespacesClient {
      * @throws {@link LoonFS.ForbiddenError}
      * @throws {@link LoonFS.NotFoundError}
      * @throws {@link LoonFS.GoneError}
-     * @throws {@link LoonFS.NotImplementedError}
      * @throws {@link LoonFS.ServiceUnavailableError}
      * @throws {@link errors.LoonFSError}
      * @throws {@link errors.LoonFSTimeoutError}
@@ -586,16 +584,10 @@ export class NamespacesClient {
         request: LoonFS.GetNextMergeRangeRequest,
         requestOptions?: NamespacesClient.RequestOptions,
     ): Promise<core.WithRawResponse<LoonFS.NextMergeRangeResponse>> {
-        const {
-            namespace_id: namespaceId,
-            source_namespace_id: sourceNamespaceId,
-            consistency,
-            max_staleness_ms: maxStalenessMs,
-        } = request;
+        const { namespace_id: namespaceId, source_namespace_id: sourceNamespaceId, consistency } = request;
         const _queryParams: Record<string, unknown> = {
             source_namespace_id: sourceNamespaceId,
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -652,11 +644,6 @@ export class NamespacesClient {
                     throw new LoonFS.NotFoundError(_response.error.body as LoonFS.ErrorResponse, _response.rawResponse);
                 case 410:
                     throw new LoonFS.GoneError(_response.error.body as LoonFS.ErrorResponse, _response.rawResponse);
-                case 501:
-                    throw new LoonFS.NotImplementedError(
-                        _response.error.body as LoonFS.ErrorResponse,
-                        _response.rawResponse,
-                    );
                 case 503:
                     throw new LoonFS.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -689,7 +676,6 @@ export class NamespacesClient {
      * @throws {@link LoonFS.ConflictError}
      * @throws {@link LoonFS.GoneError}
      * @throws {@link LoonFS.ContentTooLargeError}
-     * @throws {@link LoonFS.NotImplementedError}
      * @throws {@link LoonFS.ServiceUnavailableError}
      * @throws {@link errors.LoonFSError}
      * @throws {@link errors.LoonFSTimeoutError}
@@ -774,11 +760,6 @@ export class NamespacesClient {
                         _response.error.body as LoonFS.ErrorResponse,
                         _response.rawResponse,
                     );
-                case 501:
-                    throw new LoonFS.NotImplementedError(
-                        _response.error.body as LoonFS.ErrorResponse,
-                        _response.rawResponse,
-                    );
                 case 503:
                     throw new LoonFS.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -811,7 +792,6 @@ export class NamespacesClient {
      * @throws {@link LoonFS.ConflictError}
      * @throws {@link LoonFS.GoneError}
      * @throws {@link LoonFS.ContentTooLargeError}
-     * @throws {@link LoonFS.NotImplementedError}
      * @throws {@link LoonFS.ServiceUnavailableError}
      * @throws {@link errors.LoonFSError}
      * @throws {@link errors.LoonFSTimeoutError}
@@ -895,11 +875,6 @@ export class NamespacesClient {
                         _response.error.body as LoonFS.ErrorResponse,
                         _response.rawResponse,
                     );
-                case 501:
-                    throw new LoonFS.NotImplementedError(
-                        _response.error.body as LoonFS.ErrorResponse,
-                        _response.rawResponse,
-                    );
                 case 503:
                     throw new LoonFS.ServiceUnavailableError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -932,7 +907,6 @@ export class NamespacesClient {
      * @throws {@link LoonFS.ConflictError}
      * @throws {@link LoonFS.GoneError}
      * @throws {@link LoonFS.ContentTooLargeError}
-     * @throws {@link LoonFS.NotImplementedError}
      * @throws {@link LoonFS.ServiceUnavailableError}
      * @throws {@link errors.LoonFSError}
      * @throws {@link errors.LoonFSTimeoutError}
@@ -1014,11 +988,6 @@ export class NamespacesClient {
                     throw new LoonFS.GoneError(_response.error.body as LoonFS.ErrorResponse, _response.rawResponse);
                 case 413:
                     throw new LoonFS.ContentTooLargeError(
-                        _response.error.body as LoonFS.ErrorResponse,
-                        _response.rawResponse,
-                    );
-                case 501:
-                    throw new LoonFS.NotImplementedError(
                         _response.error.body as LoonFS.ErrorResponse,
                         _response.rawResponse,
                     );

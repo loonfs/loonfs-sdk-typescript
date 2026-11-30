@@ -64,7 +64,6 @@ export class DiffClient {
             event_index: eventIndex,
             limit,
             consistency,
-            max_staleness_ms: maxStalenessMs,
         } = request;
         const _queryParams: Record<string, unknown> = {
             from_seq: fromSeq,
@@ -75,7 +74,6 @@ export class DiffClient {
             event_index: eventIndex,
             limit,
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(

@@ -19,16 +19,11 @@ export interface CreateRevisionDownloadByInodeRequest {
     revision_no: LoonFS.RevisionNo;
     /**
      * How recently the read confirms the namespace head that it finds the revision in. `eventual`
-     * (the default, unless the server's `consistency` setting is `strong`) reads at the head that
-     * the server confirmed last while that confirmation is younger than the maximum staleness,
-     * and `strong` confirms the head before the read. It can't be combined with `snapshot_id`.
+     * (the default) reads at the head that the server confirmed last while that confirmation is
+     * younger than the server's `max_staleness_ms`, and `strong` confirms the head before the
+     * read. It can't be combined with `snapshot_id`.
      */
-    consistency?: LoonFS.ReadConsistency;
-    /**
-     * With `consistency` set to `eventual`, how old the server's last confirmation of the head can
-     * be, in milliseconds. The default is the server's `max_staleness_ms`.
-     */
-    max_staleness_ms?: number;
+    consistency?: LoonFS.Consistency;
     /**
      * A snapshot to find the revision in instead of the live head. The snapshot keeps the
      * revision readable after the namespace's retention floor passes it, and a revision committed

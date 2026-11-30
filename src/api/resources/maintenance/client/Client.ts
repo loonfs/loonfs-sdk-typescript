@@ -3,11 +3,13 @@
 import type { BaseClientOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { DiagnosticsClient } from "../resources/diagnostics/client/Client.js";
+import { DueClient } from "../resources/due/client/Client.js";
 import { GrepIndexClient } from "../resources/grepIndex/client/Client.js";
 import { JobsClient } from "../resources/jobs/client/Client.js";
 import { PoolsClient } from "../resources/pools/client/Client.js";
 import { SnapshotsClient } from "../resources/snapshots/client/Client.js";
 import { StoreClient } from "../resources/store/client/Client.js";
+import { WriterSessionClient } from "../resources/writerSession/client/Client.js";
 
 export declare namespace MaintenanceClient {
     export type Options = BaseClientOptions;
@@ -16,8 +18,10 @@ export declare namespace MaintenanceClient {
 export class MaintenanceClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<MaintenanceClient.Options>;
     protected _diagnostics: DiagnosticsClient | undefined;
+    protected _due: DueClient | undefined;
     protected _grepIndex: GrepIndexClient | undefined;
     protected _jobs: JobsClient | undefined;
+    protected _writerSession: WriterSessionClient | undefined;
     protected _snapshots: SnapshotsClient | undefined;
     protected _store: StoreClient | undefined;
     protected _pools: PoolsClient | undefined;
@@ -30,12 +34,20 @@ export class MaintenanceClient {
         return (this._diagnostics ??= new DiagnosticsClient(this._options));
     }
 
+    public get due(): DueClient {
+        return (this._due ??= new DueClient(this._options));
+    }
+
     public get grepIndex(): GrepIndexClient {
         return (this._grepIndex ??= new GrepIndexClient(this._options));
     }
 
     public get jobs(): JobsClient {
         return (this._jobs ??= new JobsClient(this._options));
+    }
+
+    public get writerSession(): WriterSessionClient {
+        return (this._writerSession ??= new WriterSessionClient(this._options));
     }
 
     public get snapshots(): SnapshotsClient {

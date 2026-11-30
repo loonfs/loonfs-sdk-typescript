@@ -14,8 +14,8 @@ export interface NextMergeRangeOutcomeRangeStartBelowFloor {
      */
     fork_point_seq: LoonFS.CommitSeq;
     /**
-     * The fork's newest merge into the namespace, as for `open`. It's absent before the
-     * fork's first merge.
+     * The fork's newest range in the namespace's merge index, as for `open`. It's absent
+     * before the fork's first merge.
      */
     merge?: LoonFS.Merge | undefined;
     /** The namespace that the fork merges into (or, for a rebase, the rebase's new fork). */

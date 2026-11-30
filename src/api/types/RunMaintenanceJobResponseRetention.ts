@@ -9,6 +9,22 @@ export interface RunMaintenanceJobResponseRetention {
     /** The namespace whose retention floor was advanced. */
     namespace_id: LoonFS.NamespaceId;
     /**
+     * The earliest time, in Unix milliseconds on the server's clock, at which an advance under
+     * the namespace's retention window would move the floor above `retention_floor_seq`, by what
+     * the job read, whatever this job's own target was. It's the time at which the first commit above the floor becomes older than
+     * both the window and the 24-hour grace window, and a time at or before the response means
+     * that such an advance can move the floor now. It's absent when the namespace has no window,
+     * and when no such advance can move the floor before a commit that the job didn't read is
+     * folded, such as a later commit. The job to send at that time, or at once for a time that
+     * isn't in the future, is a `retention` job with `window`. A job with no target or with a
+     * fixed `to_seq` is wrong at that time, because a job with no target advances as far as the
+     * grace window allows, past commits that the window keeps, and a fixed `to_seq` can report a
+     * time that isn't in the future on every call. When a job with `window` moves nothing and the time still isn't
+     * in the future, the commit above the floor is in the WAL tail, and a `metadata` job folds it
+     * first.
+     */
+    next_due_at_ms?: number | undefined;
+    /**
      * The retention floor that the advance reached, which is the minimum sequence for incremental
      * replay. It's below the target when LoonFS reads a commit that's less than 24 hours old
      * before it reaches the target.

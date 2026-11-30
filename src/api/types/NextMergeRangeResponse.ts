@@ -6,11 +6,16 @@ import type * as LoonFS from "../index.js";
  * Where a fork's next merge into a namespace starts.
  */
 export type NextMergeRangeResponse =
+    | LoonFS.NextMergeRangeResponse.Covered
     | LoonFS.NextMergeRangeResponse.ForkPointBelowFloor
     | LoonFS.NextMergeRangeResponse.Open
     | LoonFS.NextMergeRangeResponse.RangeStartBelowFloor;
 
 export namespace NextMergeRangeResponse {
+    export interface Covered extends LoonFS.NextMergeRangeOutcomeCovered {
+        outcome: "covered";
+    }
+
     export interface ForkPointBelowFloor extends LoonFS.NextMergeRangeOutcomeForkPointBelowFloor {
         outcome: "fork_point_below_floor";
     }

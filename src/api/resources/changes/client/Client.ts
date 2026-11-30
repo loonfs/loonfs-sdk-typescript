@@ -63,7 +63,6 @@ export class ChangesClient {
             limit,
             snapshot_id: snapshotId,
             consistency,
-            max_staleness_ms: maxStalenessMs,
         } = request;
         const _queryParams: Record<string, unknown> = {
             after_seq: afterSeq,
@@ -72,7 +71,6 @@ export class ChangesClient {
             limit,
             snapshot_id: snapshotId,
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(

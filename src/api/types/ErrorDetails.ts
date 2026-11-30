@@ -9,13 +9,13 @@ import type * as LoonFS from "../index.js";
  */
 export interface ErrorDetails {
     /**
-     * The time the current writer acquired its epoch, in Unix milliseconds. It's present when the
-     * current manifest records a writer.
+     * The time the current writer acquired its epoch, in Unix milliseconds. It's present in every
+     * `writer_fenced` error.
      */
     active_acquired_at_ms?: number | undefined;
     /** The namespace's current writer epoch. */
     active_writer_epoch?: LoonFS.WriterEpoch | undefined;
-    /** The writer of the current epoch. It's present when the current manifest records a writer. */
+    /** The writer of the current epoch. It's present in every `writer_fenced` error. */
     active_writer_id?: LoonFS.WriterId | undefined;
     /** The access revision that is actually current for the inode. */
     actual_access_revision_no?: LoonFS.AccessRevisionNo | undefined;

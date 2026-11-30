@@ -12,12 +12,21 @@ export interface RunMaintenanceJobRequestRetention {
     /**
      * A Unix time in milliseconds. The floor advances to the last commit made at or before this
      * time. LoonFS reads commits upward from the floor, and the first commit made after this time
-     * ends the advance. This field can't be combined with `to_seq`.
+     * ends the advance. This field can't be combined with `to_seq` or `window`.
      */
     cutoff_at_ms?: number | undefined;
     /**
      * The sequence to advance the floor to. If the folded manifest head is lower, the floor
-     * advances to the head instead. This field can't be combined with `cutoff_at_ms`.
+     * advances to the head instead. This field can't be combined with `cutoff_at_ms` or
+     * `window`.
      */
     to_seq?: LoonFS.CommitSeq | undefined;
+    /**
+     * Whether the floor advances under the namespace's own retention window, to the last commit
+     * made at or before the server's current time minus the window, as `cutoff_at_ms` would for
+     * that time. The job reads the window from the manifest that it plans from, and a namespace
+     * without a window keeps its floor. This field can't be combined with `to_seq` or
+     * `cutoff_at_ms`.
+     */
+    window?: boolean | undefined;
 }

@@ -30,4 +30,9 @@ export interface NamespaceDiagnostics {
     retention_floor_seq: LoonFS.CommitSeq;
     /** The number of visible WAL objects after the current manifest. */
     wal_tail_objects: number;
+    /**
+     * The time of the oldest visible commit after the current manifest, in Unix milliseconds. Absent
+     * when that tail has no commit, such as a tail of fences alone.
+     */
+    wal_tail_oldest_commit_at_ms?: number | undefined;
 }

@@ -54,7 +54,6 @@ export class FilesClient {
             revision_no: revisionNo,
             snapshot_id: snapshotId,
             consistency,
-            max_staleness_ms: maxStalenessMs,
             Range: range,
         } = request;
         const _queryParams: Record<string, unknown> = {
@@ -62,7 +61,6 @@ export class FilesClient {
             revision_no: revisionNo,
             snapshot_id: snapshotId,
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -313,7 +311,6 @@ export class FilesClient {
                     recursive,
                     snapshot_id: snapshotId,
                     consistency,
-                    max_staleness_ms: maxStalenessMs,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     path,
@@ -323,7 +320,6 @@ export class FilesClient {
                     recursive,
                     snapshot_id: snapshotId,
                     consistency: consistency != null ? consistency : undefined,
-                    max_staleness_ms: maxStalenessMs,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -468,14 +464,12 @@ export class FilesClient {
             include_attributes: includeAttributes,
             snapshot_id: snapshotId,
             consistency,
-            max_staleness_ms: maxStalenessMs,
         } = request;
         const _queryParams: Record<string, unknown> = {
             path,
             include_attributes: includeAttributes,
             snapshot_id: snapshotId,
             consistency: consistency != null ? consistency : undefined,
-            max_staleness_ms: maxStalenessMs,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -591,7 +585,6 @@ export class FilesClient {
                     cursor,
                     snapshot_id: snapshotId,
                     consistency,
-                    max_staleness_ms: maxStalenessMs,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     path,
@@ -599,7 +592,6 @@ export class FilesClient {
                     cursor,
                     snapshot_id: snapshotId,
                     consistency: consistency != null ? consistency : undefined,
-                    max_staleness_ms: maxStalenessMs,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -746,7 +738,6 @@ export class FilesClient {
                     limit,
                     cursor,
                     consistency,
-                    max_staleness_ms: maxStalenessMs,
                 } = request;
                 const _queryParams: Record<string, unknown> = {
                     pattern,
@@ -758,7 +749,6 @@ export class FilesClient {
                     limit,
                     cursor,
                     consistency: consistency != null ? consistency : undefined,
-                    max_staleness_ms: maxStalenessMs,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(

@@ -1,5 +1,7 @@
 export * from "./diagnostics/client/requests/index.js";
 export * as diagnostics from "./diagnostics/index.js";
+export * from "./due/client/requests/index.js";
+export * as due from "./due/index.js";
 export * from "./grepIndex/client/requests/index.js";
 export * as grepIndex from "./grepIndex/index.js";
 export * from "./jobs/client/requests/index.js";
@@ -8,3 +10,5 @@ export * as pools from "./pools/index.js";
 export * from "./snapshots/client/requests/index.js";
 export * as snapshots from "./snapshots/index.js";
 export * as store from "./store/index.js";
+export * from "./writerSession/client/requests/index.js";
+export * as writerSession from "./writerSession/index.js";

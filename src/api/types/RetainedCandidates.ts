@@ -6,10 +6,10 @@
  */
 export interface RetainedCandidates {
     /**
-     * The fences and floor objects, which no collection deletes. The collection tells them from
-     * data WAL objects by their listed size.
+     * The fences, which no collection deletes. The collection tells them from data WAL objects
+     * by their listed size.
      */
-    fences_and_floor_objects: number;
+    fences: number;
     /** The unreferenced candidates that had no provider timestamp, so their age was unknown. */
     no_provider_timestamp: number;
     /** The candidates that a current root protected, or that manifest discovery needed. */
