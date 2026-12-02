@@ -10,12 +10,13 @@ import type * as LoonFS from "../index.js";
  */
 export type InstallRefusal =
     | LoonFS.InstallRefusal.InputsGone
-    | LoonFS.InstallRefusal.InvalidCandidate
+    | LoonFS.InstallRefusal.InvalidManifest
+    | LoonFS.InstallRefusal.OlderRunBelowBase
     | LoonFS.InstallRefusal.OutputChecksumMismatch
     | LoonFS.InstallRefusal.OutputMissing
+    | LoonFS.InstallRefusal.OutputNoProviderTimestamp
     | LoonFS.InstallRefusal.OutputOfAnotherNamespace
     | LoonFS.InstallRefusal.OutputTooOld
-    | LoonFS.InstallRefusal.OutputWithoutTimestamp
     | LoonFS.InstallRefusal.PlannedAheadOfBasis;
 
 export namespace InstallRefusal {
@@ -23,8 +24,12 @@ export namespace InstallRefusal {
         kind: "inputs_gone";
     }
 
-    export interface InvalidCandidate extends LoonFS.InstallRefusalInvalidCandidate {
-        kind: "invalid_candidate";
+    export interface InvalidManifest extends LoonFS.InstallRefusalInvalidManifest {
+        kind: "invalid_manifest";
+    }
+
+    export interface OlderRunBelowBase extends LoonFS.InstallRefusalOlderRunBelowBase {
+        kind: "older_run_below_base";
     }
 
     export interface OutputChecksumMismatch extends LoonFS.InstallRefusalOutputChecksumMismatch {
@@ -35,16 +40,16 @@ export namespace InstallRefusal {
         kind: "output_missing";
     }
 
+    export interface OutputNoProviderTimestamp extends LoonFS.InstallRefusalOutputNoProviderTimestamp {
+        kind: "output_no_provider_timestamp";
+    }
+
     export interface OutputOfAnotherNamespace extends LoonFS.InstallRefusalOutputOfAnotherNamespace {
         kind: "output_of_another_namespace";
     }
 
     export interface OutputTooOld extends LoonFS.InstallRefusalOutputTooOld {
         kind: "output_too_old";
-    }
-
-    export interface OutputWithoutTimestamp extends LoonFS.InstallRefusalOutputWithoutTimestamp {
-        kind: "output_without_timestamp";
     }
 
     export interface PlannedAheadOfBasis extends LoonFS.InstallRefusalPlannedAheadOfBasis {

@@ -26,5 +26,5 @@ export interface MergeForkRequest {
      * The fork sequence that the merge applies the fork's commits through. Without it, the merge
      * applies them through the fork's head.
      */
-    through_seq?: LoonFS.CommitSeq;
+    source_through_seq?: LoonFS.CommitSeq;
 }

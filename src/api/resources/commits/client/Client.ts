@@ -25,7 +25,7 @@ export class CommitsClient {
     /**
      * Applies one commit, which is an ordered, non-empty list of path operations that are committed together. The commit ID makes retries idempotent. The server checks the request's preconditions against the state before the commit, after it resolves any commit receipt and before it runs the operations. A failed precondition's position is reported in `details.precondition_index`. A request can contain a single operation. If an operation fails, the whole request fails, and for a request with more than one operation, `details.operation_index` reports the failed operation's position.
      *
-     * @param {LoonFS.CommitRequest} request
+     * @param {LoonFS.CreateCommitRequest} request
      * @param {CommitsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link LoonFS.BadRequestError}
@@ -51,14 +51,14 @@ export class CommitsClient {
      *     })
      */
     public create(
-        request: LoonFS.CommitRequest,
+        request: LoonFS.CreateCommitRequest,
         requestOptions?: CommitsClient.RequestOptions,
     ): core.HttpResponsePromise<LoonFS.Commit> {
         return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
     }
 
     private async __create(
-        request: LoonFS.CommitRequest,
+        request: LoonFS.CreateCommitRequest,
         requestOptions?: CommitsClient.RequestOptions,
     ): Promise<core.WithRawResponse<LoonFS.Commit>> {
         const { namespace_id: namespaceId, ..._body } = request;

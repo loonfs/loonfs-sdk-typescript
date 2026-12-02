@@ -16,10 +16,10 @@ export interface RunMaintenanceJobResponseRetention {
      * that such an advance can move the floor now. It's absent when the namespace has no window,
      * and when no such advance can move the floor before a commit that the job didn't read is
      * folded, such as a later commit. The job to send at that time, or at once for a time that
-     * isn't in the future, is a `retention` job with `window`. A job with no target or with a
+     * isn't in the future, is a `retention` job with a `window` target. A job with no target or with a
      * fixed `to_seq` is wrong at that time, because a job with no target advances as far as the
      * grace window allows, past commits that the window keeps, and a fixed `to_seq` can report a
-     * time that isn't in the future on every call. When a job with `window` moves nothing and the time still isn't
+     * time that isn't in the future on every call. When a job with a `window` target moves nothing and the time still isn't
      * in the future, the commit above the floor is in the WAL tail, and a `metadata` job folds it
      * first.
      */

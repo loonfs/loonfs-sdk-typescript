@@ -115,6 +115,8 @@ export interface ErrorDetails {
      * its own retention floor.
      */
     source_namespace_id?: LoonFS.NamespaceId | undefined;
+    /** The fork's own retention floor, when a merge's range starts below it. */
+    source_retention_floor_seq?: LoonFS.CommitSeq | undefined;
     /**
      * The split hint of a merge that exceeded a bound: a fork sequence such that a merge of the
      * fork's commits through it fits. It's absent when no shorter range fits.

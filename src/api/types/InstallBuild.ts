@@ -3,20 +3,21 @@
 import type * as LoonFS from "../index.js";
 
 /**
- * A build result, as `Namespace::build_compaction_unit` and `GrepWorker::build` in the embedded
- * runtime return it.
+ * A build result, which a builder makes outside the namespace's writer and an `install` job
+ * installs.
  *
- * The result records the manifest that the build planned from, its inputs and its outputs, and
- * no time, floor, placement or run number.
+ * The result records the manifest that the build planned from, its inputs and its outputs. A
+ * compaction unit's result also records the tier that the build planned its output for. A
+ * result records no time, floor or run number.
  */
-export type InstallBuild = LoonFS.InstallBuild.Extension | LoonFS.InstallBuild.MetadataCompaction;
+export type InstallBuild = LoonFS.InstallBuild.Compaction | LoonFS.InstallBuild.Extension;
 
 export namespace InstallBuild {
-    export interface Extension extends LoonFS.InstallBuildExtension {
-        kind: "extension";
+    export interface Compaction extends LoonFS.InstallBuildCompaction {
+        kind: "compaction";
     }
 
-    export interface MetadataCompaction extends LoonFS.InstallBuildMetadataCompaction {
-        kind: "metadata_compaction";
+    export interface Extension extends LoonFS.InstallBuildExtension {
+        kind: "extension";
     }
 }

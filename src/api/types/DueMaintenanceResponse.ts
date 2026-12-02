@@ -11,7 +11,7 @@ export interface DueMaintenanceResponse {
      * Whether a metadata compaction unit is due on the current manifest. A unit becomes due only
      * when a publication changes the manifest's runs, such as a fold's, so this item has no time.
      */
-    compaction: boolean;
+    compaction_due: boolean;
     /** When a fold of the WAL tail is due. */
     fold: LoonFS.FoldDue;
     /**
@@ -20,7 +20,7 @@ export interface DueMaintenanceResponse {
      * configuration includes the grep index, whether or not its writer builds, and absent on
      * any other server.
      */
-    index?: boolean | undefined;
+    grep_index_due?: boolean | undefined;
     /** The namespace that the report describes. */
     namespace_id: LoonFS.NamespaceId;
     /**

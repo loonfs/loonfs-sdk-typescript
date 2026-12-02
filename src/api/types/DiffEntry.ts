@@ -5,38 +5,35 @@ import type * as LoonFS from "../index.js";
 /**
  * One inode whose visible state at the end of a diff differs from its state at the start.
  *
- * `kind` says how the state differs, and which other fields are present depends on it. Each
- * revision field reports the value at `to_seq`.
+ * `kind` says how the state differs, and each kind has its own fields. A newer server can return
+ * a kind that isn't listed here, and clients should skip an entry whose kind they don't
+ * recognize.
  */
-export interface DiffEntry {
-    /**
-     * The inode's access revision at `to_seq`, on a `changed` or `moved` entry whose access
-     * revision differs between the two sequences.
-     */
-    access_revision_no?: LoonFS.AccessRevisionNo | undefined;
-    /**
-     * The inode's attribute revision at `to_seq`, on a `changed` or `moved` entry whose
-     * attribute revision differs between the two sequences.
-     */
-    attributes_revision_no?: LoonFS.AttributesRevisionNo | undefined;
-    /**
-     * The opaque ID of the inode's binding at `to_seq`. It's absent for `deleted` and for the
-     * namespace root.
-     */
-    binding_version?: LoonFS.BindingVersion | undefined;
-    /** The inode whose state differs. */
-    inode_id: LoonFS.InodeId;
-    /** Whether the inode is a file or a directory. A newer server can return another kind. */
-    inode_kind: LoonFS.InodeKind;
-    /** How the inode's state at `to_seq` differs from its state at `from_seq`. */
-    kind: LoonFS.DiffEntryKind;
-    /** The inode's path at `to_seq`. It's absent for `deleted`. */
-    path?: LoonFS.AbsolutePath | undefined;
-    /** The inode's path at `from_seq`. It's present for `moved` and `deleted`. */
-    previous_path?: LoonFS.AbsolutePath | undefined;
-    /**
-     * The file's revision at `to_seq`. A `created` or `restored` file has it, and a `changed` or
-     * `moved` file has it when its revision differs between the two sequences.
-     */
-    revision_no?: LoonFS.RevisionNo | undefined;
+export type DiffEntry =
+    | LoonFS.DiffEntry.Changed
+    | LoonFS.DiffEntry.Created
+    | LoonFS.DiffEntry.Deleted
+    | LoonFS.DiffEntry.Moved
+    | LoonFS.DiffEntry.Restored;
+
+export namespace DiffEntry {
+    export interface Changed extends LoonFS.DiffEntryChanged {
+        kind: "changed";
+    }
+
+    export interface Created extends LoonFS.DiffEntryCreated {
+        kind: "created";
+    }
+
+    export interface Deleted extends LoonFS.DiffEntryDeleted {
+        kind: "deleted";
+    }
+
+    export interface Moved extends LoonFS.DiffEntryMoved {
+        kind: "moved";
+    }
+
+    export interface Restored extends LoonFS.DiffEntryRestored {
+        kind: "restored";
+    }
 }

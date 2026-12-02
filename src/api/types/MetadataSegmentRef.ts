@@ -3,7 +3,7 @@
 import type * as LoonFS from "../index.js";
 
 /**
- * Reference to one immutable metadata segment in a namespace manifest.
+ * A reference to one metadata segment in a namespace manifest.
  *
  * See [control and manifest payloads](https://github.com/loonfs/loonfs/blob/main/docs/specs/format.md#a4-control-and-manifest-payloads).
  */
@@ -14,39 +14,50 @@ export interface MetadataSegmentRef {
      * checked against it.
      */
     checksum: LoonFS.Checksum;
-    /** Version of the segment's block layout. */
+    /** The version of the segment's block layout. */
     encoding: number;
     /**
-     * Where the segment's extent filter lives and how to verify it. Present
-     * exactly when `family` is `content_layouts`.
+     * Where the segment's extent filter is and how to verify it. It's
+     * present exactly when `family` is `content_layouts`.
      */
     extent_filter_block?: LoonFS.BlockHandle | undefined;
-    /** Row schema and lookup ordering encoded in this segment. */
+    /**
+     * The family of the segment's rows, which sets their schema and their
+     * order.
+     */
     family: LoonFS.MetadataRowFamily;
-    /** Where the segment's bloom filter block lives and how to verify it. */
+    /** Where the segment's Bloom filter block is and how to verify it. */
     filter_block: LoonFS.BlockHandle;
     /**
-     * The filter block's stored bytes inlined as hex, present when the
-     * filter is small (small delta runs). Point lookups consult it to skip
-     * the segment without any object fetch; `filter_block` still names and
-     * verifies the same bytes, so the inline copy must decode byte-for-byte
-     * identical (same length and CRC32C) or the manifest is corrupt.
+     * The filter block's stored bytes as hex. It's present when the filter
+     * is small, as in a small delta run, so that a point lookup can skip the
+     * segment without a request. `filter_block` describes the same bytes,
+     * and a manifest whose inline copy doesn't have that length and CRC32C
+     * is corrupt.
      */
     filter_inline?: string | undefined;
     /**
-     * Location and verification data for the segment index block.
-     *
-     * Segments have no footer, so readers begin with this handle.
+     * Where the segment's index block is and how to verify it. A segment has
+     * no footer, so a reader starts from this handle.
      */
     index_block: LoonFS.BlockHandle;
-    /** Inclusive greatest durable row key; range planning skips disjoint segments. */
+    /**
+     * The greatest row key in the segment. A read skips a segment whose
+     * keys are all outside the range that it reads.
+     */
     max_row_key: string;
-    /** Inclusive least durable row key; the segment is corrupt if decoded rows disagree. */
+    /**
+     * The least row key in the segment. A segment whose decoded rows
+     * disagree with this key is corrupt.
+     */
     min_row_key: string;
-    /** Namespace that stores the segment. This may be a fork source. */
+    /**
+     * The namespace that stores the segment, which can be the namespace
+     * that a fork was taken from.
+     */
     owner_namespace_id: LoonFS.NamespaceId;
-    /** Number of row payloads in the segment, used for validation and planning. */
+    /** The number of rows in the segment. */
     row_count: number;
-    /** Immutable segment id used in the durable object key. */
+    /** The segment's ID, which is part of the segment's object key. */
     segment_id: LoonFS.MetadataSegmentId;
 }

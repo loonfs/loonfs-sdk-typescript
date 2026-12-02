@@ -21,8 +21,8 @@ export class MaintenanceClient {
     protected _due: DueClient | undefined;
     protected _grepIndex: GrepIndexClient | undefined;
     protected _jobs: JobsClient | undefined;
-    protected _writerSession: WriterSessionClient | undefined;
     protected _snapshots: SnapshotsClient | undefined;
+    protected _writerSession: WriterSessionClient | undefined;
     protected _store: StoreClient | undefined;
     protected _pools: PoolsClient | undefined;
 
@@ -46,12 +46,12 @@ export class MaintenanceClient {
         return (this._jobs ??= new JobsClient(this._options));
     }
 
-    public get writerSession(): WriterSessionClient {
-        return (this._writerSession ??= new WriterSessionClient(this._options));
-    }
-
     public get snapshots(): SnapshotsClient {
         return (this._snapshots ??= new SnapshotsClient(this._options));
+    }
+
+    public get writerSession(): WriterSessionClient {
+        return (this._writerSession ??= new WriterSessionClient(this._options));
     }
 
     public get store(): StoreClient {
