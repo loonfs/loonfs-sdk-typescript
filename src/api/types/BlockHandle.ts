@@ -5,12 +5,18 @@
  * verify it: `stored_bytes`, `decoded_bytes`, and the CRC32C of the stored bytes.
  */
 export interface BlockHandle {
-    /** CRC32C over the exact `stored_bytes` bytes at `offset`. */
+    /** The CRC32C of the `stored_bytes` bytes at `offset`. */
     crc32c: number;
-    /** Expected byte length after optional section decompression. */
+    /**
+     * The section's length in bytes after decompression. For a section
+     * that isn't compressed, it equals `stored_bytes`.
+     */
     decoded_bytes: number;
-    /** Zero-based byte offset of the section within its immutable segment object. */
+    /** The byte offset of the section in its segment object, from zero. */
     offset: number;
-    /** Number of bytes to range-read and checksum before decoding. */
+    /**
+     * The number of bytes that the section has in the object. A reader
+     * reads and checksums this many bytes before it decodes them.
+     */
     stored_bytes: number;
 }

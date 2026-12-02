@@ -3,29 +3,51 @@
 import type * as LoonFS from "../index.js";
 
 /**
- * One inode whose change a merge can't apply, because the namespace being merged into changed
- * the inode after the fork point, hides it, or has the name that the change needs.
+ * One inode whose change a merge can't apply, because the target changed the inode after the
+ * fork point, hides it, or has the name that the change needs.
+ *
+ * `kind` is the check of the conflict rule that the change failed.
  */
-export interface MergeConflict {
-    /**
-     * The version that the fork started from, which is the merged-into namespace's version at
-     * the fork point. It's absent for an inode that the fork created.
-     */
-    base?: LoonFS.MergeConflictVersion | undefined;
-    /** The inode. It has the same ID in the fork and in the namespace being merged into. */
-    inode_id: LoonFS.InodeId;
-    /** Which check failed. */
-    kind: LoonFS.MergeConflictKind;
-    /**
-     * The fork's version at the end of the merge's range. It's absent for an inode that the fork
-     * deleted.
-     */
-    ours?: LoonFS.MergeConflictVersion | undefined;
-    /**
-     * The merged-into namespace's current version. It's absent when that namespace deleted or
-     * hides the inode. For a `name` conflict, it's the inode that has the name there. For a
-     * `dependency` conflict, it's the fork's version of the inode whose change was skipped (the
-     * directory, or the moved inode), so its path is the `ours` path of that inode's own entry.
-     */
-    theirs?: LoonFS.MergeConflictVersion | undefined;
+export type MergeConflict =
+    | LoonFS.MergeConflict.Access
+    | LoonFS.MergeConflict.Attributes
+    | LoonFS.MergeConflict.Binding
+    | LoonFS.MergeConflict.Content
+    | LoonFS.MergeConflict.Dependency
+    | LoonFS.MergeConflict.Name
+    | LoonFS.MergeConflict.Subtree
+    | LoonFS.MergeConflict.Visibility;
+
+export namespace MergeConflict {
+    export interface Access extends LoonFS.MergeConflictAccess {
+        kind: "access";
+    }
+
+    export interface Attributes extends LoonFS.MergeConflictAttributes {
+        kind: "attributes";
+    }
+
+    export interface Binding extends LoonFS.MergeConflictBinding {
+        kind: "binding";
+    }
+
+    export interface Content extends LoonFS.MergeConflictContent {
+        kind: "content";
+    }
+
+    export interface Dependency extends LoonFS.MergeConflictDependency {
+        kind: "dependency";
+    }
+
+    export interface Name extends LoonFS.MergeConflictName {
+        kind: "name";
+    }
+
+    export interface Subtree extends LoonFS.MergeConflictSubtree {
+        kind: "subtree";
+    }
+
+    export interface Visibility extends LoonFS.MergeConflictVisibility {
+        kind: "visibility";
+    }
 }

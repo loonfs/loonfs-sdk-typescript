@@ -8,7 +8,7 @@ import type * as LoonFS from "../index.js";
 export interface InstallJobOutcomeInstalled {
     /**
      * Whether a metadata compaction unit is due on that manifest, as the due report's
-     * `compaction` reports it. A builder of compaction units builds again while it's
+     * `compaction_due` reports it. A builder of compaction units builds again while it's
      * `true`.
      */
     compaction_due: boolean;

@@ -4,7 +4,7 @@
  * The replacement manifest fails the validation that a reader applies when it decodes a
  * manifest.
  */
-export interface InstallRefusalInvalidCandidate {
+export interface InstallRefusalInvalidManifest {
     /** The reader's error. */
     message: string;
 }

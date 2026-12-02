@@ -4,7 +4,7 @@
  * An output's HEAD returned no modification time, so nothing shows that a collection can't
  * have deleted the output.
  */
-export interface InstallRefusalOutputWithoutTimestamp {
+export interface InstallRefusalOutputNoProviderTimestamp {
     /** The output's object key. */
     object_key: string;
 }

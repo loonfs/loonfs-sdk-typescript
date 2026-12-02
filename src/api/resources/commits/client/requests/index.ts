@@ -1,1 +1,1 @@
-export type { CommitRequest } from "./CommitRequest.js";
+export type { CreateCommitRequest } from "./CreateCommitRequest.js";

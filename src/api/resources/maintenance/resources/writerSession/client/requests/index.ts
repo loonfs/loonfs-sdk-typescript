@@ -1,1 +1,1 @@
-export type { ReleaseWriterSessionRequest } from "./ReleaseWriterSessionRequest.js";
+export type { CloseWriterSessionRequest } from "./CloseWriterSessionRequest.js";

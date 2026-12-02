@@ -26,5 +26,5 @@ export interface ReplayForkRequest {
      * The fork sequence that the replay commit replays the fork's commits through. Without it,
      * the replay commit replays them through the fork's head.
      */
-    through_seq?: LoonFS.CommitSeq;
+    source_through_seq?: LoonFS.CommitSeq;
 }

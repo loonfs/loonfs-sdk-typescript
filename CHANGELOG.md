@@ -1,6 +1,6 @@
 # Unreleased
 
-Regenerated from LoonFS 0f37b8cd3. The API version stays 0.6.0.
+Regenerated from LoonFS f56810cc9. The API version stays 0.6.0.
 
 Breaking changes:
 
@@ -19,6 +19,44 @@ Breaking changes:
 - `RetainedCandidates.fences` replaces
   `RetainedCandidates.fences_and_floor_objects`, which is removed, and
   `PoolDeletedObjectCounts.temporary_objects` is removed.
+- The commit request type is `CreateCommitRequest`. It replaces
+  `CommitRequest`, which is removed. `commits.create` takes the new type. The
+  JSON is unchanged.
+- `MergeForkRequest` and `ReplayForkRequest` rename `through_seq` to
+  `source_through_seq` (`source_through_seq` on the wire). `namespaces.merge`
+  and `namespaces.replay` take the new name.
+- `namespaces.nextMergeRange` (`get_next_merge_range`) calls
+  `GET /v0/namespaces/{namespace_id}/merges/next`, and it returns a
+  `NextMergeRange`. That type replaces `NextMergeRangeResponse`, which is
+  removed. The `range_start_below_floor` outcome reports the fork's floor as
+  `source_retention_floor_seq` in place of `retention_floor_seq`.
+- `NamespaceForkBasis.parent_namespace_id` replaces
+  `NamespaceForkBasis.source_namespace_id`, which is removed. It's the
+  namespace that the fork was taken from.
+- A merge conflict's sides are `source` and `target`. They replace `ours` and
+  `theirs`, which are removed. `source` is the fork's version, and `target` is
+  the version in the namespace that the merge commits into. `MergeConflict` is
+  a union tagged `kind` with one variant for each kind, from
+  `MergeConflictContent` to `MergeConflictDependency`. Seven kinds have
+  `base`, `source`, and `target`, and the `dependency` kind has `base`,
+  `source`, and the required `dependency`. The `MergeConflictKind` type is
+  removed.
+- `DiffEntry` is a union tagged `kind`, with the variants `DiffEntryCreated`,
+  `DiffEntryRestored`, `DiffEntryDeleted`, `DiffEntryMoved`, and
+  `DiffEntryChanged`. Each kind has its own fields: `deleted` has
+  `previous_path`, `moved` has `path` and `previous_path`, and the others have
+  `path`. The JSON of an entry has the same members as before. The
+  `DiffEntryKind` type is removed.
+- The `metadata` job's `outcome` is a `MetadataMaintenanceOutcome` union
+  tagged `kind`: `caught_up`, `due`, or `due_at` with `due_at_ms`, the time at
+  which the fold of the WAL tail becomes due when a fold is the only work
+  left. It replaces the string values `caught_up` and `due`.
+- A `retention` job takes its target as `target`, a `RetentionTarget` union
+  tagged `kind`: `head`, `seq` with `to_seq`, `cutoff` with `cutoff_at_ms`, or
+  `window`, which advances the floor under the namespace's own retention
+  window. It replaces `to_seq` and `cutoff_at_ms` on the request, which are
+  removed. A request without a target advances the floor to the folded
+  manifest head.
 
 Other changes:
 
@@ -32,8 +70,8 @@ Other changes:
   `snapshot_id`. The listing then reads the snapshot's state and starts at the
   revision that the snapshot captured. A request can't combine it with
   `consistency`.
-- The `NextMergeRangeResponse` outcomes include the required
-  `namespace_id` and `source_namespace_id`.
+- The `NextMergeRange` outcomes include the required `namespace_id` and
+  `source_namespace_id`.
 - `ReplayForkResponse.commit` is required and contains the replay commit. A
   retry with the same commit ID returns the same commit.
 - Path parameters use the ID types `LoonFS.NamespaceId`, `LoonFS.InodeId`,
@@ -47,7 +85,7 @@ Other changes:
 - More routes declare their 403, 409, 410, and 501 responses, and the client
   throws the matching typed error for them, such as `LoonFS.ForbiddenError`
   for 403.
-- `NextMergeRangeResponse` has the new outcome `covered`
+- `NextMergeRange` has the new outcome `covered`
   (`NextMergeRangeOutcomeCovered`), for a fork whose work a rebase's new fork
   already merged into the namespace. A merge or a rebase of that fork returns
   `invalid_request`.
@@ -61,23 +99,23 @@ Other changes:
   writer has due: a fold of the WAL tail, a metadata compaction unit, an
   advance of the retention floor, and, on a server whose configuration
   includes the grep index, index work. A fold or a retention advance that
-  isn't due yet reports when it becomes due.
-- `maintenance.writerSession.release` (`release_writer_session`,
-  `POST /v0/maintenance/namespaces/{namespace_id}/release`) closes the
-  server's writer session of the namespace, for a planned move of the
-  namespace to another server. It returns a `ReleaseWriterSessionResponse`
-  whose `outcome` is `released` or `not_writer`.
+  isn't due yet reports when it becomes due. The report's two booleans are
+  `compaction_due` and `grep_index_due`.
+- `maintenance.writerSession.close` (`close_writer_session`,
+  `POST /v0/maintenance/namespaces/{namespace_id}/writer_session/close`)
+  closes the server's writer session of the namespace, for a planned move of
+  the namespace to another server. It returns a `CloseWriterSessionResponse`
+  whose `outcome` is `closed` or `not_open`.
 - `maintenance.jobs.create` accepts an `install` job
   (`RunMaintenanceJobRequestInstall`), which installs a build result
   (`InstallBuild`) that another process built. The response
   (`RunMaintenanceJobResponseInstall`) reports whether the job installed the
   result or refused it, with the reason as an `InstallRefusal`.
-- A `retention` job accepts `window`, which advances the floor under the
-  namespace's own retention window. A request can't combine it with `to_seq`
-  or `cutoff_at_ms`.
-- The `metadata` and `retention` job responses include the optional
-  `next_due_at_ms`, and `NamespaceDiagnostics` includes the optional
-  `wal_tail_oldest_commit_at_ms`.
+- The `retention` job response includes the optional `next_due_at_ms`, and
+  `NamespaceDiagnostics` includes the optional `wal_tail_oldest_commit_at_ms`.
+- `ErrorDetails` includes the optional `source_retention_floor_seq`, the
+  fork's own retention floor, which a `below_retention_floor` error reports
+  when a merge's range starts below it.
 - `ErrorCause` includes `lost_race`.
 
 # SDK 0.6.0

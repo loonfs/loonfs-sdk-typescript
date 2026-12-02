@@ -5,7 +5,7 @@ import type * as LoonFS from "../index.js";
 /**
  * A metadata compaction unit's result.
  */
-export interface InstallBuildMetadataCompaction {
+export interface InstallBuildCompaction {
     /** The family group that the unit compacted. */
     group: LoonFS.MetadataFamilyGroup;
     /** The input runs, in compaction order. */
@@ -26,4 +26,10 @@ export interface InstallBuildMetadataCompaction {
      * output is placed at.
      */
     planned_from: LoonFS.ManifestRef;
+    /**
+     * The tier that the build planned its output for. It's `base` when the build's window
+     * included the group's oldest run in the manifest that the build planned from, so the
+     * build dropped the rows that a base may drop, and `delta` otherwise.
+     */
+    planned_tier: LoonFS.RunTier;
 }

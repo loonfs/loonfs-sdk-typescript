@@ -22,9 +22,9 @@ export class WriterSessionClient {
     }
 
     /**
-     * Closes this server's writer session of the namespace, for a planned move of the namespace to another server. The server refuses new work through the session, waits for the commits that the session admitted and for a running fold, cancels the session's metadata compaction, and then folds the commits left in the session's WAL tail, so the next writer doesn't replay them. The release never claims the namespace. It folds only from the position that the session keeps, under the session's writer epoch, so a session whose tail has no commit, or that has no position (it hasn't published since it opened, or it dropped its position after a put whose outcome is unknown or a failed load), closes without a store request, and reports `tail_folded` as `false` when it had no position. A request that already had the session's handle fails with 503 `writer_session_closed`. A request that arrives during the release waits for it and then opens a new session, and that session's first publication claims the namespace back, as does any later request to this server that claims (a write, a maintenance job, a grep index enable or disable, a deletion, a snapshot that folds, or an operation of this server's maintenance round when the server sends operations), so stop every such request to this server before you release it. The response's `outcome` is `released`, with the commits that the release waited for and whether it left the tail folded (`tail_folded`), when the server had an open writer session for the namespace and closed it, and `not_writer` when it had none (including a session that another writer fenced, and a namespace that doesn't exist). A release that arrives while another runs joins it and returns its outcome, and a release sent after it ended returns `not_writer`. A release that reaches the server during its shutdown returns 503 `shutting_down` and closes nothing, because the shutdown closes every session. If the connection ends while the release runs, the close goes on to its end.
+     * Closes this server's writer session of the namespace, for a planned move of the namespace to another server. The server refuses new work through the session, waits for the commits that the session admitted and for a running fold, cancels the session's metadata compaction, and then folds the commits left in the session's WAL tail, so the next writer doesn't replay them. The close never claims the namespace. It folds only from the position that the session keeps, under the session's writer epoch, so a session whose tail has no commit, or that has no position (it dropped its position after a failed load), closes without a store request, and reports `tail_folded` as `false` when it had no position. A request that already had the session's handle fails with 503 `writer_session_closed`. A request that arrives during the close waits for it and then opens a new session, which claims the namespace back, as does any later request to this server that claims (a write, a maintenance job, a grep index enable or disable, a deletion, a snapshot that folds, or a job of this server's maintenance round when the server sends jobs), so stop every such request to this server before you close the session. The response's `outcome` is `closed`, with the commits that the close waited for and whether it left the tail folded (`tail_folded`), when the server had an open writer session for the namespace and closed it, and `not_open` when it had none (including a namespace that doesn't exist), or when another writer had fenced the session. Closing a fenced session drops it, so this server's next write opens a new session, which claims the namespace. A request that arrives while another's close runs joins it and returns its outcome, and a request sent after it ended returns `not_open`. A request that reaches the server during its shutdown returns 503 `shutting_down` and closes nothing, because the shutdown closes every session. If the connection ends while the close runs, the close goes on to its end.
      *
-     * @param {LoonFS.maintenance.ReleaseWriterSessionRequest} request
+     * @param {LoonFS.maintenance.CloseWriterSessionRequest} request
      * @param {WriterSessionClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link LoonFS.BadRequestError}
@@ -34,21 +34,21 @@ export class WriterSessionClient {
      * @throws {@link errors.LoonFSTimeoutError}
      *
      * @example
-     *     await client.maintenance.writerSession.release({
+     *     await client.maintenance.writerSession.close({
      *         namespace_id: "demo"
      *     })
      */
-    public release(
-        request: LoonFS.maintenance.ReleaseWriterSessionRequest,
+    public close(
+        request: LoonFS.maintenance.CloseWriterSessionRequest,
         requestOptions?: WriterSessionClient.RequestOptions,
-    ): core.HttpResponsePromise<LoonFS.ReleaseWriterSessionResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__release(request, requestOptions));
+    ): core.HttpResponsePromise<LoonFS.CloseWriterSessionResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__close(request, requestOptions));
     }
 
-    private async __release(
-        request: LoonFS.maintenance.ReleaseWriterSessionRequest,
+    private async __close(
+        request: LoonFS.maintenance.CloseWriterSessionRequest,
         requestOptions?: WriterSessionClient.RequestOptions,
-    ): Promise<core.WithRawResponse<LoonFS.ReleaseWriterSessionResponse>> {
+    ): Promise<core.WithRawResponse<LoonFS.CloseWriterSessionResponse>> {
         const { namespace_id: namespaceId } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -65,7 +65,7 @@ export class WriterSessionClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)),
-                `v0/maintenance/namespaces/${core.url.encodePathParam(namespaceId)}/release`,
+                `v0/maintenance/namespaces/${core.url.encodePathParam(namespaceId)}/writer_session/close`,
             ),
             method: "POST",
             headers: _headers,
@@ -77,7 +77,7 @@ export class WriterSessionClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as LoonFS.ReleaseWriterSessionResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as LoonFS.CloseWriterSessionResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -107,7 +107,7 @@ export class WriterSessionClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/v0/maintenance/namespaces/{namespace_id}/release",
+            "/v0/maintenance/namespaces/{namespace_id}/writer_session/close",
         );
     }
 }

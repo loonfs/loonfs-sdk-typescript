@@ -14,7 +14,7 @@ import type * as LoonFS from "../../../../index.js";
  *             }]
  *     }
  */
-export interface CommitRequest {
+export interface CreateCommitRequest {
     /** The namespace ID. */
     namespace_id: LoonFS.NamespaceId;
     /** The caller's idempotency key for the whole request. */

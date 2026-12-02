@@ -3,10 +3,10 @@
 import type * as LoonFS from "../index.js";
 
 /**
- * The source namespace and sequence that a forked namespace started from.
+ * The parent namespace and sequence that a forked namespace started from.
  */
 export interface NamespaceForkBasis {
-    /** The source namespace's sequence that the fork captured. */
+    /** The parent namespace's sequence that the fork captured. */
     fork_point_seq: LoonFS.CommitSeq;
     /**
      * The fork point snapshot, which keeps this namespace's state at `fork_point_seq` readable.
@@ -14,11 +14,11 @@ export interface NamespaceForkBasis {
      * ID as `snapshot_id`.
      */
     fork_point_snapshot_id: LoonFS.SnapshotId;
+    /** The namespace that the fork was taken from. */
+    parent_namespace_id: LoonFS.NamespaceId;
     /**
      * The fork whose unmerged commits a rebase replays into this namespace. Only a namespace that
      * a rebase created has this field.
      */
     rebased_from?: LoonFS.NamespaceRebasedFrom | undefined;
-    /** The namespace that the fork was taken from. */
-    source_namespace_id: LoonFS.NamespaceId;
 }

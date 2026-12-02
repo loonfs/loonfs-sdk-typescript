@@ -8,7 +8,7 @@ import type * as LoonFS from "../../../../../../index.js";
  *         namespace_id: "demo"
  *     }
  */
-export interface ReleaseWriterSessionRequest {
+export interface CloseWriterSessionRequest {
     /** The namespace ID. */
     namespace_id: LoonFS.NamespaceId;
 }
