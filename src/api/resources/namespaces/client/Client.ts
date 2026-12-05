@@ -26,7 +26,7 @@ export class NamespacesClient {
     }
 
     /**
-     * Lists the store's namespaces in object-key order (namespace ID order, except that an ID sorts after the longer IDs that extend it with `-` or `.`), and returns for each one the object that `GET /v0/namespaces/{namespace_id}` returns. The list leaves out deleted namespaces and namespaces whose creation hasn't finished, so a page can have fewer namespaces than `limit`, even none, and still include `next_cursor`. Without `limit`, a page lists up to 100 namespaces.
+     * Lists the store's namespaces in object-key order (namespace ID order, except that an ID sorts after the longer IDs that extend it with `-` or `.`), and returns for each one the object that `GET /v0/namespaces/{namespace_id}` returns. The list leaves out deleted namespaces unless `include_deleted` is `true`. A deleted namespace has `deleted_at_ms`, and every other request to a deleted namespace returns `namespace_deleted`. The list leaves out namespaces whose creation hasn't finished, so a page can have fewer namespaces than `limit`, even none, and still include `next_cursor`. Without `limit`, a page lists up to 100 namespaces.
      *
      * @param {LoonFS.ListNamespacesRequest} request
      * @param {NamespacesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -48,10 +48,11 @@ export class NamespacesClient {
             async (
                 request: LoonFS.ListNamespacesRequest,
             ): Promise<core.WithRawResponse<LoonFS.ListNamespacesResponse>> => {
-                const { limit, cursor } = request;
+                const { limit, cursor, include_deleted: includeDeleted } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     cursor,
+                    include_deleted: includeDeleted,
                 };
                 const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
                 const _headers: core.Fetcher.Args["headers"] = mergeHeaders(

@@ -6,6 +6,11 @@
  */
 export interface DeletedObjectCounts {
     /**
+     * The build results that the collection deleted because they were older than the grace
+     * window.
+     */
+    build_results: number;
+    /**
      * The unreferenced extension segments, such as the grep index's segments, that the collection
      * deleted.
      */

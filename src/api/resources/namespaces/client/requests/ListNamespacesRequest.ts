@@ -9,4 +9,6 @@ export interface ListNamespacesRequest {
     limit?: number;
     /** The opaque cursor that the previous page returned. */
     cursor?: string;
+    /** Whether the page lists deleted namespaces too. The default is `false`. */
+    include_deleted?: boolean;
 }

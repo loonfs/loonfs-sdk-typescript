@@ -1,6 +1,12 @@
-# Unreleased
+# SDK 0.6.1
 
-Regenerated from LoonFS f56810cc9. The API version stays 0.6.0.
+Regenerated from LoonFS v0.6.1 (dc175f7f6).
+
+- Namespace listings can include deleted namespaces. Namespace metadata includes
+  activity counters and an inode count.
+- To install a maintenance build, pass its build ID.
+- The SDK now makes up to six attempts for eligible requests. It can retry
+  transient errors from proxies and load balancers. Streaming uploads get one attempt.
 
 Breaking changes:
 
