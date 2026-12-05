@@ -3,9 +3,13 @@
 import type * as LoonFS from "../index.js";
 
 /**
- * A job that installs a build result that another process built.
+ * A job that installs a build result that another process built and wrote to the
+ * namespace's store.
  */
 export interface RunMaintenanceJobRequestInstall {
-    /** The build result to install. */
-    build: LoonFS.InstallBuild;
+    /**
+     * The ID of the build result to install, which the builder wrote to the namespace's
+     * store.
+     */
+    build_id: LoonFS.BuildId;
 }

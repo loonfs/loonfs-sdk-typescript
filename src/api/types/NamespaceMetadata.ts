@@ -6,10 +6,21 @@ import type * as LoonFS from "../index.js";
  * The current state of one namespace.
  */
 export interface NamespaceMetadata {
+    /**
+     * The activity committed in the namespace: the bytes of the file revisions, the number of
+     * file revisions, and the number of mutations. The counters are as of the namespace's last
+     * fold, so commits that aren't folded yet aren't counted. A fork's counters start at 0.
+     */
+    activity: LoonFS.NamespaceActivity;
     /** The time the namespace was created, in Unix milliseconds. */
     created_at_ms: number;
     /** The actor that created the namespace, as the application supplied it. */
     created_by: LoonFS.ActorId;
+    /**
+     * The time the namespace was deleted, in Unix milliseconds. Only a deleted namespace has this
+     * field, and only the namespace listing returns a deleted namespace.
+     */
+    deleted_at_ms?: number | undefined;
     /**
      * The namespace and sequence this namespace was forked from. Only a forked namespace has this
      * field.
@@ -17,6 +28,13 @@ export interface NamespaceMetadata {
     fork_basis?: LoonFS.NamespaceForkBasis | undefined;
     /** The sequence of the namespace's newest visible commit. */
     head_seq: LoonFS.CommitSeq;
+    /**
+     * The number of files and directories with a stored inode record, including a deleted file
+     * or directory whose rows a base compaction hasn't removed yet. The implicit root of a
+     * namespace with no inode row counts as 0. The count is as of the namespace's last fold, so
+     * commits that aren't folded yet aren't counted.
+     */
+    inode_count: number;
     /** The namespace ID. */
     namespace_id: LoonFS.NamespaceId;
     /**
